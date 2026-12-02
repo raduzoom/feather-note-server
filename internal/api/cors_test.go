@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-const appOrigin = "https://app.feathermark.com"
+const appOrigin = "https://pwa.feathermark.app"
 
 func corsDeps(origins ...string) Deps {
 	d := testDeps()

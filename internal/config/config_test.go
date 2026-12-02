@@ -113,11 +113,11 @@ func TestAllowedOrigins(t *testing.T) {
 	if c, err := FromEnv(env(with(""))); err != nil || len(c.AllowedOrigins) != 0 {
 		t.Fatalf("unset: %v %v", c.AllowedOrigins, err)
 	}
-	c, err := FromEnv(env(with("https://app.feathermark.com, http://localhost:8431")))
-	if err != nil || len(c.AllowedOrigins) != 2 || c.AllowedOrigins[0] != "https://app.feathermark.com" || c.AllowedOrigins[1] != "http://localhost:8431" {
+	c, err := FromEnv(env(with("https://pwa.feathermark.app, http://localhost:8431")))
+	if err != nil || len(c.AllowedOrigins) != 2 || c.AllowedOrigins[0] != "https://pwa.feathermark.app" || c.AllowedOrigins[1] != "http://localhost:8431" {
 		t.Fatalf("list: %v %v", c.AllowedOrigins, err)
 	}
-	for _, bad := range []string{"*", "app.feathermark.com", "https://app.feathermark.com/", "https://app.feathermark.com/x", "https://*.feathermark.com",
+	for _, bad := range []string{"*", "pwa.feathermark.app", "https://pwa.feathermark.app/", "https://pwa.feathermark.app/x", "https://*.feathermark.app",
 		"ftp://example.com", "https://a.com,", "https://a.com?x=1", "https://user@a.com", "//a.com", "https://"} {
 		_, err := FromEnv(env(with(bad)))
 		if err == nil || !strings.Contains(err.Error(), "FEATHER_ALLOWED_ORIGINS") {
